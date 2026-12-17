@@ -1072,6 +1072,49 @@ input,textarea,select{font:inherit;color:inherit}
 .modal__opt-sub{font-size:12px;color:var(--muted);margin-top:2px}
 .modal__foot{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
 
+/* Thank You & Install Guide Card */
+.dl-card{width:min(480px,100%);padding:32px 28px 26px}
+.dl-hero{text-align:center}
+.dl-badge{
+  width:60px;height:60px;margin:0 auto 14px;border-radius:18px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,#E9FBEA 0%,#D3F6D7 100%);
+  color:#12A31F;border:1px solid rgba(37,201,52,.25);
+  box-shadow:0 12px 26px -12px rgba(37,201,52,.45);
+}
+.dl-badge .ico{width:28px;height:28px;stroke-width:2.5}
+.dl-title{font-family:var(--f-head);font-weight:800;font-size:22px;letter-spacing:-.025em;color:var(--navy)}
+.dl-sub{font-size:14.5px;font-weight:500;color:#344054;margin-top:6px;line-height:1.5}
+.dl-file-pill{
+  display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+  padding:7px 14px;border-radius:var(--r-pill);
+  background:var(--soft);border:1px solid rgba(6,73,181,.12);
+  font-size:12px;font-weight:600;color:var(--navy);
+}
+.dl-file-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(37,201,52,.18)}
+.dl-guide{
+  margin-top:20px;padding:18px;border-radius:16px;
+  background:var(--bg);border:1px solid var(--border);text-align:left;
+}
+.dl-guide__title{
+  font-family:var(--f-head);font-size:12px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--royal);
+  margin-bottom:12px;display:flex;align-items:center;gap:7px;
+}
+.dl-steps{display:grid;gap:11px}
+.dl-step{display:flex;align-items:flex-start;gap:11px;font-size:13px;line-height:1.5;color:#344054}
+.dl-step__num{
+  width:24px;height:24px;border-radius:8px;flex:none;
+  display:grid;place-items:center;
+  background:#fff;border:1px solid var(--border);
+  font-family:var(--f-head);font-weight:800;font-size:12px;color:var(--navy);
+  box-shadow:var(--sh-xs);
+}
+.dl-step b{color:var(--text)}
+.dl-actions{display:grid;gap:10px;margin-top:20px}
+.dl-retry{text-align:center;font-size:12.5px;color:var(--muted)}
+.dl-retry a{color:var(--royal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
 /* ==========================================================================
    22. TOAST
    ========================================================================== */
@@ -2621,25 +2664,59 @@ input,textarea,select{font:inherit;color:inherit}
 </footer>
 
 <!-- ==========================================================================
-     DOWNLOAD MODAL
+     DOWNLOAD THANK-YOU & INSTALL GUIDE MODAL
      ========================================================================== -->
 <div class="modal" id="downloadModal" aria-hidden="true">
   <div class="modal__backdrop" data-modal-close></div>
-  <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+  <div class="modal__card dl-card" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
     <button class="modal__close" type="button" data-modal-close aria-label="Close">
       <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
     </button>
 
-    <h3 class="modal__title" id="dlTitle">Get भर्ती-App</h3>
-    <p class="modal__sub">
-      Choose how you would like to access the application. Download options are published only when
-      the official listing is available.
-    </p>
+    <div class="dl-hero">
+      <div class="dl-badge" aria-hidden="true">
+        <svg class="ico"><use href="#i-check"/></svg>
+      </div>
+      <h3 class="dl-title" id="dlTitle">Thank You for Downloading!</h3>
+      <p class="dl-sub">You are just one step ahead to get your job.</p>
+      <div class="dl-file-pill">
+        <span class="dot" aria-hidden="true"></span>
+        <span>BhartiApp-release.apk &bull; 18.6 MB</span>
+      </div>
+    </div>
 
-    <div class="modal__options" id="downloadOptions"><!-- injected by JS --></div>
+    <div class="dl-guide">
+      <div class="dl-guide__title">
+        <svg class="ico ico--sm" aria-hidden="true"><use href="#i-download"/></svg>
+        How to Install from Downloads
+      </div>
+      <ol class="dl-steps">
+        <li class="dl-step">
+          <span class="dl-step__num">1</span>
+          <span>Open your phone's <b>Downloads</b> folder or tap the download complete notification.</span>
+        </li>
+        <li class="dl-step">
+          <span class="dl-step__num">2</span>
+          <span>Tap on <b>BhartiApp-release.apk</b> to launch the Android installer.</span>
+        </li>
+        <li class="dl-step">
+          <span class="dl-step__num">3</span>
+          <span>If prompted, tap <b>Settings &rarr; Allow from this source</b>, then tap <b>Install</b>.</span>
+        </li>
+      </ol>
+    </div>
 
-    <p class="modal__foot">
-      Support: <a href="mailto:bhartiapp92@gmail.com" style="color:var(--royal);font-weight:600">bhartiapp92@gmail.com</a>
+    <div class="dl-actions">
+      <button class="btn btn--primary btn--block" type="button" data-modal-close>
+        Got it, Close
+      </button>
+      <p class="dl-retry">
+        Download didn't start? <a id="dlRetryLink" href="BhartiApp-release.apk?v=20261217b" download="BhartiApp-release.apk">Click here to download again</a>
+      </p>
+    </div>
+
+    <p class="modal__foot" style="text-align:center;margin-top:16px;padding-top:14px">
+      Need help installing? Email <a href="mailto:bhartiapp92@gmail.com" style="color:var(--royal);font-weight:600">bhartiapp92@gmail.com</a>
     </p>
   </div>
 </div>
@@ -2704,7 +2781,7 @@ input,textarea,select{font:inherit;color:inherit}
 const CONFIG = {
   SITE_URL: "",                    // Production domain e.g. "https://yourdomain.com"
   PLAY_STORE_URL: "",              // e.g. "https://play.google.com/store/apps/details?id=com.example.bharti"
-  APK_DOWNLOAD_URL: "BhartiApp-release.apk?v=20261216", // direct APK link
+  APK_DOWNLOAD_URL: "BhartiApp-release.apk?v=20261217b", // direct APK link
   TESTER_ACCESS_EMAIL: "bhartiapp92@gmail.com",
   SUPPORT_EMAIL: "bhartiapp92@gmail.com",
 
@@ -2968,85 +3045,24 @@ const CONFIG = {
   });
 
   /* ------------------------------------------------------------------
-     DOWNLOAD MODAL CONTENT (built from CONFIG)
+     DIRECT APK DOWNLOAD + THANK YOU CARD
      ------------------------------------------------------------------ */
-  function renderDownloadOptions() {
-    const wrap = $("#downloadOptions");
-    if (!wrap) return;
-
-    const options = [];
-
-    if (CONFIG.APK_DOWNLOAD_URL) {
-      options.push({
-        href: CONFIG.APK_DOWNLOAD_URL,
-        download: "BhartiApp-release.apk",
-        icon: "i-download",
-        iconClass: "modal__opt-icon--orange",
-        title: "Direct APK Download",
-        sub: "Install on Android (17.9 MB · Official Release)"
-      });
-    }
-
-    if (CONFIG.PLAY_STORE_URL) {
-      options.push({
-        href: CONFIG.PLAY_STORE_URL,
-        icon: "i-play",
-        iconClass: "modal__opt-icon--green",
-        title: "Google Play Store",
-        sub: "Official listing"
-      });
-    } else {
-      options.push({
-        disabled: true,
-        icon: "i-play",
-        iconClass: "i-grey",
-        title: "Google Play Store",
-        sub: "Coming soon — listing in review"
-      });
-    }
-
-    options.push({
-      href:
-        "mailto:" +
-        CONFIG.TESTER_ACCESS_EMAIL +
-        "?subject=" +
-        encodeURIComponent("भर्ती-App tester access request") +
-        "&body=" +
-        encodeURIComponent(
-          "Hello,\n\nI would like to request tester access for भर्ती-App.\n\nName:\nRegistered email / phone:\nAndroid device:\n\nThank you."
-        ),
-      icon: "i-mail",
-      iconClass: "modal__opt-icon",
-      title: "Request tester access",
-      sub: CONFIG.TESTER_ACCESS_EMAIL
-    });
-
-    wrap.innerHTML = options
-      .map(opt => {
-        const tag = opt.disabled ? "button" : "a";
-        const downloadAttr = opt.download ? ' download="' + opt.download + '"' : "";
-        const attrs = opt.disabled
-          ? 'type="button" disabled'
-          : 'href="' + opt.href + '"' + downloadAttr;
-        const iconClass =
-          opt.iconClass && opt.iconClass.indexOf("modal__opt-icon") === 0
-            ? "modal__opt-icon " + opt.iconClass
-            : "modal__opt-icon";
-        return (
-          "<" + tag + " class=\"modal__opt\" " + attrs + ">" +
-            '<span class="' + iconClass + '">' +
-              '<svg class="ico ico--sm" aria-hidden="true"><use href="#' + opt.icon + '"/></svg>' +
-            "</span>" +
-            "<span>" +
-              '<span class="modal__opt-title">' + opt.title + "</span>" +
-              '<span class="modal__opt-sub">' + opt.sub + "</span>" +
-            "</span>" +
-          "</" + tag + ">"
-        );
-      })
-      .join("");
+  function triggerApkDownload() {
+    const url = CONFIG.APK_DOWNLOAD_URL || CONFIG.PLAY_STORE_URL;
+    if (!url) return;
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "BhartiApp-release.apk");
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
   }
-  renderDownloadOptions();
+
+  const dlRetryLink = $("#dlRetryLink");
+  if (dlRetryLink && CONFIG.APK_DOWNLOAD_URL) {
+    dlRetryLink.setAttribute("href", CONFIG.APK_DOWNLOAD_URL);
+  }
 
   /* Store status line under the CTA */
   (function setStoreStatus() {
@@ -3064,8 +3080,11 @@ const CONFIG = {
   /* Triggers */
   $$("[data-open-download]").forEach(btn =>
     btn.addEventListener("click", () => {
+      if (drawer && drawer.classList.contains("is-open")) closeDrawer();
       $$(".modal.is-open").forEach(closeModal);
+      triggerApkDownload();
       openModal(downloadModal);
+      toast("Downloading BhartiApp-release.apk (18.6 MB)...", "success");
     })
   );
 
